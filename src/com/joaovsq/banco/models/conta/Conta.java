@@ -1,5 +1,6 @@
 package com.joaovsq.banco.models.conta;
 
+import com.joaovsq.banco.exceptions.SaldoInsuficienteException;
 import com.joaovsq.banco.models.pessoa.Pessoa;
 
 import java.util.Objects;
@@ -36,7 +37,7 @@ public abstract class Conta {
         if (valor <= 0) {
             throw new IllegalArgumentException("Valor de saque deve ser maior que zero.");
         } else if(getSaldoDisponivel() - valor < 0){
-            throw new IllegalArgumentException("Saldo insuficiente para saque.");
+            throw new SaldoInsuficienteException("Saldo insuficiente para saque.");
         }
         saldo -= valor;
     }
