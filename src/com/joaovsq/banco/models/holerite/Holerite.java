@@ -3,22 +3,24 @@ package com.joaovsq.banco.models.holerite;
 import com.joaovsq.banco.interfaces.documentos.DocumentoPagavel;
 import com.joaovsq.banco.models.pessoa.Pessoa;
 
+import java.math.BigDecimal;
+
 public class Holerite implements DocumentoPagavel {
 
     private Pessoa funcionario;
-    private double valorHora;
+    private BigDecimal valorHora;
     private int qtdeHorasTrabalhadas;
     private boolean pago;
 
-    public Holerite(Pessoa funcionario, double valorHora, int qtdeHorasTrabalhadas) {
+    public Holerite(Pessoa funcionario, BigDecimal valorHora, int qtdeHorasTrabalhadas) {
         this.funcionario = funcionario;
         this.valorHora = valorHora;
         this.qtdeHorasTrabalhadas = qtdeHorasTrabalhadas;
     }
 
     @Override
-    public double getValorTotal() {
-        return valorHora * qtdeHorasTrabalhadas;
+    public BigDecimal getValorTotal() {
+        return valorHora.multiply(new BigDecimal(qtdeHorasTrabalhadas));
     }
 
     @Override

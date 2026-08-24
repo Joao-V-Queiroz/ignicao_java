@@ -8,6 +8,8 @@ import com.joaovsq.banco.models.conta.ContaInvestimento;
 import com.joaovsq.banco.models.pessoa.Pessoa;
 import com.joaovsq.banco.services.conta.ContaService;
 import com.joaovsq.banco.services.pessoa.PessoaService;
+
+import java.math.BigDecimal;
 import java.util.Scanner;
 
 public class MenuPrincipalService {
@@ -90,9 +92,9 @@ public class MenuPrincipalService {
             switch (opcao) {
                 case 1:
                     try{
-                        double valorLimite;
+                        BigDecimal valorLimite;
                         System.out.println("Digite o valor limite da sua conta especial: ");
-                        valorLimite = scanner.nextDouble();
+                        valorLimite = scanner.nextBigDecimal();
 
                         ContaEspecial contaEspecial = contaService.criarContaEspecial(titular, 1239, valorLimite);
                         System.out.println("Conta especial cadastrada com sucesso!");
@@ -144,18 +146,18 @@ public class MenuPrincipalService {
                     contaService.exibirDadosConta(contaEspecial);
                     break;
                 case 2:
-                    double valorDeposito;
+                    BigDecimal valorDeposito;
 
                     System.out.println("Digite o valor deposito:");
-                    valorDeposito = scanner.nextDouble();
+                    valorDeposito = scanner.nextBigDecimal();
 
                     contaService.depositar(contaEspecial, valorDeposito);
                     break;
                 case 3:
-                    double valorSaque;
+                    BigDecimal valorSaque;
 
                     System.out.println("Digite o valor saque:");
-                    valorSaque = scanner.nextDouble();
+                    valorSaque = scanner.nextBigDecimal();
 
                     contaService.sacar(contaEspecial, valorSaque);
                     break;
@@ -165,9 +167,9 @@ public class MenuPrincipalService {
                     break;
 
                 case 5:
-                    double valorDocumento;
+                    BigDecimal valorDocumento;
                     System.out.println("Digite o valor do documento:");
-                    valorDocumento = scanner.nextDouble();
+                    valorDocumento = scanner.nextBigDecimal();
 
                     Boleto boleto = new Boleto(contaEspecial.getTitular(), valorDocumento);
 
@@ -175,9 +177,9 @@ public class MenuPrincipalService {
                     break;
 
                 case 6:
-                    double valorEstorno;
+                    BigDecimal valorEstorno;
                     System.out.println("Digite o valor do estorno do documento:");
-                    valorEstorno = scanner.nextDouble();
+                    valorEstorno = scanner.nextBigDecimal();
 
                     Boleto boletoEstorno = new Boleto(contaEspecial.getTitular(), valorEstorno);
                     contaService.estornarPagamento(boletoEstorno, contaEspecial);
@@ -218,19 +220,19 @@ public class MenuPrincipalService {
                     break;
 
                 case 2:
-                    double valorDeposito;
+                    BigDecimal valorDeposito;
 
                     System.out.println("Digite o valor deposito:");
-                    valorDeposito = scanner.nextDouble();
+                    valorDeposito = scanner.nextBigDecimal();
 
                     contaService.depositar(contaInvestimento, valorDeposito);
                     break;
 
                 case 3:
-                    double valorSaque;
+                    BigDecimal valorSaque;
 
                     System.out.println("Digite o valor saque:");
-                    valorSaque = scanner.nextDouble();
+                    valorSaque = scanner.nextBigDecimal();
 
                     contaService.sacar(contaInvestimento, valorSaque);
                     break;
@@ -240,10 +242,10 @@ public class MenuPrincipalService {
                     break;
 
                 case 5:
-                    double valorInvestimento;
+                    BigDecimal valorInvestimento;
 
                     System.out.println("Digite o valor investimento:");
-                    valorInvestimento =  scanner.nextDouble();
+                    valorInvestimento =  scanner.nextBigDecimal();
 
                     contaService.creditarRendimentos(contaInvestimento, valorInvestimento);
                     break;

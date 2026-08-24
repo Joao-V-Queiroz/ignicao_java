@@ -2,6 +2,7 @@ package com.joaovsq.banco.models.pessoa;
 
 import com.joaovsq.banco.interfaces.Validavel;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 public class PessoaFisica extends Pessoa implements Validavel {
@@ -11,8 +12,8 @@ public class PessoaFisica extends Pessoa implements Validavel {
         super();
     }
 
-    public PessoaFisica(String nome, String email, String telefone, String cpf) {
-        super(nome, email, telefone);
+    public PessoaFisica(String nome, String email, String telefone, String cpf, LocalDateTime dataCadastro) {
+        super(nome, email, telefone, dataCadastro);
         this.cpf = cpf;
     }
 
@@ -26,12 +27,13 @@ public class PessoaFisica extends Pessoa implements Validavel {
                 String email = dados.get(1);
                 String telefone = dados.get(2);
                 String cpf = dados.get(3);
+                LocalDateTime dataCadastro = LocalDateTime.now();
 
                 if(!this.validarDocumento(cpf)) {
                     throw new IllegalArgumentException("CPF inválido.");
                 }
 
-                return new PessoaFisica(nome, email, telefone, cpf);
+                return new PessoaFisica(nome, email, telefone, cpf, dataCadastro);
             }
         } catch (Exception e) {
             System.out.println("Erro ao criar pessoa física: " + e.getMessage());

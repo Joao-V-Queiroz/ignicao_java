@@ -4,13 +4,15 @@ import com.joaovsq.banco.interfaces.documentos.DocumentoEstornavel;
 import com.joaovsq.banco.interfaces.documentos.DocumentoPagavel;
 import com.joaovsq.banco.models.pessoa.Pessoa;
 
+import java.math.BigDecimal;
+
 public class Boleto implements DocumentoPagavel, DocumentoEstornavel {
 
     private Pessoa beneficiario;
-    private double valor;
+    private BigDecimal valor;
     private boolean pago;
 
-    public Boleto(Pessoa beneficiario, double valor) {
+    public Boleto(Pessoa beneficiario, BigDecimal valor) {
         this.beneficiario = beneficiario;
         this.valor = valor;
     }
@@ -21,7 +23,7 @@ public class Boleto implements DocumentoPagavel, DocumentoEstornavel {
     }
 
     @Override
-    public double getValorTotal() {
+    public BigDecimal getValorTotal() {
         return valor;
     }
 

@@ -7,9 +7,11 @@ import com.joaovsq.banco.models.conta.ContaEspecial;
 import com.joaovsq.banco.models.conta.ContaInvestimento;
 import com.joaovsq.banco.models.pessoa.Pessoa;
 
+import java.math.BigDecimal;
+
 public class ContaService {
 
-    public ContaEspecial criarContaEspecial(Pessoa titular,int agencia, double valorLimite) {
+    public ContaEspecial criarContaEspecial(Pessoa titular,int agencia, BigDecimal valorLimite) {
         int numero = this.gerarNumeroConta();
 
         return new ContaEspecial(titular, agencia, numero, valorLimite);
@@ -35,7 +37,7 @@ public class ContaService {
         System.out.println("----------------------------------\n");
     }
 
-    public void depositar(Conta conta, double valorDeposito) {
+    public void depositar(Conta conta, BigDecimal valorDeposito) {
        try{
            conta.depositar(valorDeposito);
            System.out.println("Valor de R$" +  valorDeposito + " depositado com sucesso!");
@@ -46,7 +48,7 @@ public class ContaService {
        }
     }
 
-    public void sacar(Conta conta, double valorSaque) {
+    public void sacar(Conta conta, BigDecimal valorSaque) {
         try {
             conta.sacar(valorSaque);
             System.out.println("Saque realizado com sucesso!");
@@ -69,7 +71,7 @@ public class ContaService {
         }
     }
 
-    public void creditarRendimentos(ContaInvestimento contaInvestimento, double valorInvestimento) {
+    public void creditarRendimentos(ContaInvestimento contaInvestimento, BigDecimal valorInvestimento) {
         try {
             contaInvestimento.creditarRendimentos(valorInvestimento);
             System.out.println("Investimento realizado com sucesso!");

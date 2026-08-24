@@ -2,6 +2,7 @@ package com.joaovsq.banco.models.pessoa;
 
 import com.joaovsq.banco.interfaces.Validavel;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 public class PessoaJuridica extends Pessoa implements Validavel {
@@ -12,8 +13,8 @@ public class PessoaJuridica extends Pessoa implements Validavel {
         super();
     }
 
-    public PessoaJuridica(String nome, String email, String telefone, String cnpj, String razaoSocial) {
-        super(nome, email, telefone);
+    public PessoaJuridica(String nome, String email, String telefone, String cnpj, String razaoSocial, LocalDateTime dataCadastro) {
+        super(nome, email, telefone, dataCadastro);
         this.cnpj = cnpj;
         this.razaoSocial = razaoSocial;
     }
@@ -29,12 +30,13 @@ public class PessoaJuridica extends Pessoa implements Validavel {
                 String telefone = dados.get(2);
                 String cnpj = dados.get(3);
                 String razaoSocial = dados.get(4);
+                LocalDateTime dataCadastro = LocalDateTime.now();
 
                 if(!this.validarDocumento(cnpj)) {
                     throw new IllegalArgumentException("CNPJ inválido.");
                 }
 
-                return new PessoaJuridica(nome, email, telefone, cnpj, razaoSocial);
+                return new PessoaJuridica(nome, email, telefone, cnpj, razaoSocial, dataCadastro);
             }
         } catch (Exception e) {
             System.out.println("Erro ao criar pessoa jurídica: " + e.getMessage());
