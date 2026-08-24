@@ -1,5 +1,7 @@
 package com.joaovsq.banco.services.conta;
 
+import com.joaovsq.banco.interfaces.documentos.DocumentoEstornavel;
+import com.joaovsq.banco.interfaces.documentos.DocumentoPagavel;
 import com.joaovsq.banco.models.conta.Conta;
 import com.joaovsq.banco.models.conta.ContaEspecial;
 import com.joaovsq.banco.models.conta.ContaInvestimento;
@@ -77,6 +79,22 @@ public class ContaService {
         } catch (Exception e) {
             System.out.println("Erro ao creditar rendimentos da conta: " + e.getMessage());
         }
+    }
+
+    public void pagarBoleto(DocumentoPagavel documento, Conta conta) {
+        if(documento.estaPago()) {
+            throw new IllegalStateException("Documento já está pago.");
+        }
+        conta.sacar(documento.getValorTotal());
+        documento.quitarPagamento();
+    }
+
+    public void estornarPagamento(DocumentoEstornavel documento, Conta conta) {
+        if(!documento.estaPago()) {
+            throw new IllegalStateException("Documento não está pago.");
+        }
+        conta.depositar(documento.getValorTotal());
+        documento.estornarPagamento();
     }
 
 }

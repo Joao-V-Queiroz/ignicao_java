@@ -1,6 +1,8 @@
 package com.joaovsq.banco.services;
 
 import com.joaovsq.banco.enums.TipoPessoa;
+import com.joaovsq.banco.interfaces.documentos.DocumentoPagavel;
+import com.joaovsq.banco.models.boleto.Boleto;
 import com.joaovsq.banco.models.conta.ContaEspecial;
 import com.joaovsq.banco.models.conta.ContaInvestimento;
 import com.joaovsq.banco.models.pessoa.Pessoa;
@@ -129,7 +131,9 @@ public class MenuPrincipalService {
             System.out.println("2 - Depositar");
             System.out.println("3 - Sacar");
             System.out.println("4 - Debitar tarifa mensal");
-            System.out.println("5 - Voltar ao Menu Principal");
+            System.out.println("5 - Pagar boleto");
+            System.out.println("6 - Estorno de pagamento de boleto");
+            System.out.println("7 - Voltar ao Menu Principal");
             System.out.println("---------------------------------");
 
             opcao = scanner.nextInt();
@@ -161,6 +165,25 @@ public class MenuPrincipalService {
                     break;
 
                 case 5:
+                    double valorDocumento;
+                    System.out.println("Digite o valor do documento:");
+                    valorDocumento = scanner.nextDouble();
+
+                    Boleto boleto = new Boleto(contaEspecial.getTitular(), valorDocumento);
+
+                    contaService.pagarBoleto(boleto, contaEspecial);
+                    break;
+
+                case 6:
+                    double valorEstorno;
+                    System.out.println("Digite o valor do estorno do documento:");
+                    valorEstorno = scanner.nextDouble();
+
+                    Boleto boletoEstorno = new Boleto(contaEspecial.getTitular(), valorEstorno);
+                    contaService.estornarPagamento(boletoEstorno, contaEspecial);
+                    break;
+
+                case 7:
                     System.out.println("Voltando ao Menu Principal...");
                     break;
 
@@ -168,7 +191,7 @@ public class MenuPrincipalService {
                     System.out.println("Opção inválida. Tente novamente.");
             }
 
-        }while (opcao != 5);
+        }while (opcao != 7);
     }
 
     public void exibirMenuOperacoesContaInvestimento(ContaInvestimento contaInvestimento) {
