@@ -1,8 +1,10 @@
 package com.joaovsq.banco.models.pessoa;
 
+import com.joaovsq.banco.interfaces.Validavel;
+
 import java.util.List;
 
-public class PessoaFisica extends Pessoa {
+public class PessoaFisica extends Pessoa implements Validavel {
     private String cpf;
 
     public PessoaFisica() {
@@ -25,6 +27,10 @@ public class PessoaFisica extends Pessoa {
                 String telefone = dados.get(2);
                 String cpf = dados.get(3);
 
+                if(!this.validarDocumento(cpf)) {
+                    throw new IllegalArgumentException("CPF inválido.");
+                }
+
                 return new PessoaFisica(nome, email, telefone, cpf);
             }
         } catch (Exception e) {
@@ -44,6 +50,18 @@ public class PessoaFisica extends Pessoa {
         System.out.println("----------------------------------\n");
     }
 
+    @Override
+    public boolean validarDocumento(String cpf) {
+
+        if(cpf == null) {
+            return false;
+        }
+
+        cpf = cpf.replaceAll("\\D", ""); // Remove all non-digit characters
+
+        return cpf.matches("\\d{11}"); // Check if it has exactly 11 digits
+    }
+
     public String getCpf() {
         return cpf;
     }
@@ -51,5 +69,4 @@ public class PessoaFisica extends Pessoa {
     public void setCpf(String cpf) {
         this.cpf = cpf;
     }
-
 }

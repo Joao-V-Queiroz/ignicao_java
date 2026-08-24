@@ -1,8 +1,10 @@
 package com.joaovsq.banco.models.pessoa;
 
+import com.joaovsq.banco.interfaces.Validavel;
+
 import java.util.List;
 
-public class PessoaJuridica extends Pessoa {
+public class PessoaJuridica extends Pessoa implements Validavel {
     private String cnpj;
     private String razaoSocial;
 
@@ -28,6 +30,10 @@ public class PessoaJuridica extends Pessoa {
                 String cnpj = dados.get(3);
                 String razaoSocial = dados.get(4);
 
+                if(!this.validarDocumento(cnpj)) {
+                    throw new IllegalArgumentException("CNPJ inválido.");
+                }
+
                 return new PessoaJuridica(nome, email, telefone, cnpj, razaoSocial);
             }
         } catch (Exception e) {
@@ -46,6 +52,18 @@ public class PessoaJuridica extends Pessoa {
         System.out.println("CNPJ: " + this.getCnpj());
         System.out.println("Razão Social: " + this.getRazaoSocial());
         System.out.println("----------------------------------\n");
+    }
+
+    @Override
+    public boolean validarDocumento(String cnpj) {
+
+        if(cnpj == null) {
+            return false;
+        }
+
+        cnpj = cnpj.replaceAll("\\D", ""); // Remove all non-digit characters
+
+        return cnpj.matches("\\d{14}"); // CNPJ must have 14 digits
     }
 
     public String getCnpj() {
