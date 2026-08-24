@@ -1,5 +1,7 @@
 package com.joaovsq.banco.models.pessoa;
 
+import java.util.List;
+
 public class PessoaJuridica extends Pessoa {
     private String cnpj;
     private String razaoSocial;
@@ -12,6 +14,38 @@ public class PessoaJuridica extends Pessoa {
         super(nome, email, telefone);
         this.cnpj = cnpj;
         this.razaoSocial = razaoSocial;
+    }
+
+    @Override
+    public Pessoa criarPessoa(List<String> dados) {
+        try {
+            if(dados.size() < 5) {
+                throw new IllegalArgumentException("Dados insuficientes para criar uma pessoa jurídica.");
+            } else {
+                String nome = dados.get(0);
+                String email = dados.get(1);
+                String telefone = dados.get(2);
+                String cnpj = dados.get(3);
+                String razaoSocial = dados.get(4);
+
+                return new PessoaJuridica(nome, email, telefone, cnpj, razaoSocial);
+            }
+        } catch (Exception e) {
+            System.out.println("Erro ao criar pessoa jurídica: " + e.getMessage());
+            return null;
+        }
+    }
+
+    @Override
+    public void exibirDados() {
+        System.out.println("\n----------------------------------");
+        System.out.println("\nDados do Titular");
+        System.out.println("Nome: " + this.getNome());
+        System.out.println("Email: " + this.getEmail());
+        System.out.println("Telefone: " + this.getTelefone());
+        System.out.println("CNPJ: " + this.getCnpj());
+        System.out.println("Razão Social: " + this.getRazaoSocial());
+        System.out.println("----------------------------------\n");
     }
 
     public String getCnpj() {

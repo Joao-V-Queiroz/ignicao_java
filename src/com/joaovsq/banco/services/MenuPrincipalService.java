@@ -1,6 +1,6 @@
 package com.joaovsq.banco.services;
 
-import com.joaovsq.banco.models.conta.Conta;
+import com.joaovsq.banco.enums.TipoPessoa;
 import com.joaovsq.banco.models.conta.ContaEspecial;
 import com.joaovsq.banco.models.conta.ContaInvestimento;
 import com.joaovsq.banco.models.pessoa.Pessoa;
@@ -32,8 +32,9 @@ public class MenuPrincipalService {
 
             if(opcao == 1) {
                 int cadastrarConta;
-                Pessoa pf = pessoaService.criarPessoa("F");
-                pessoaService.exibirDadosTitular(pf);
+
+                Pessoa pf = pessoaService.criarPessoa(TipoPessoa.FISICA);
+                pf.exibirDados();
 
                 System.out.println("Deseja cadastrar uma conta para essa pessoa física? (1 - Sim, 2 - Não)");
                 cadastrarConta = scanner.nextInt();
@@ -46,8 +47,8 @@ public class MenuPrincipalService {
                 }
 
             } else if(opcao == 2) {
-                Pessoa pj = pessoaService.criarPessoa("J");
-                pessoaService.exibirDadosTitular(pj);
+                Pessoa pj = pessoaService.criarPessoa(TipoPessoa.JURIDICA);
+                pj.exibirDados();
 
                 int cadastrarConta;
                 System.out.println("Deseja cadastrar uma conta para essa pessoa jurídica? (1 - Sim, 2 - Não)");
@@ -55,7 +56,7 @@ public class MenuPrincipalService {
                 scanner.nextLine();
 
                 if(cadastrarConta == 1) {
-                    exibirMenuConta(pj);
+                   exibirMenuConta(pj);
                 } else {
                     System.out.println("Voltando ao Menu Principal...");
                 }
