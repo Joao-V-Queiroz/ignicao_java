@@ -4,6 +4,7 @@ import com.joaovsq.banco.interfaces.Validavel;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Objects;
 
 public class PessoaFisica extends Pessoa implements Validavel {
     private String cpf;
@@ -44,7 +45,7 @@ public class PessoaFisica extends Pessoa implements Validavel {
     @Override
     public void exibirDados() {
         System.out.println("\n----------------------------------");
-        System.out.println("\nDados do Titular");
+        System.out.println("Dados do Titular");
         System.out.println("Nome: " + this.getNome());
         System.out.println("Email: " + this.getEmail());
         System.out.println("Telefone: " + this.getTelefone());
@@ -70,5 +71,16 @@ public class PessoaFisica extends Pessoa implements Validavel {
 
     public void setCpf(String cpf) {
         this.cpf = cpf;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (!(o instanceof PessoaFisica that)) return false;
+        return Objects.equals(cpf, that.cpf);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hashCode(cpf);
     }
 }

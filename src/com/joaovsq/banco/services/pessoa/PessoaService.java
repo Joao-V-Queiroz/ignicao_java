@@ -54,4 +54,19 @@ public class PessoaService {
 
         return criador.criarPessoa(dados);
     }
+
+    public Pessoa createPessoa(List<String> dados, TipoPessoa tipoPessoa) {
+        Pessoa criador;
+
+        if(tipoPessoa.equals(TipoPessoa.FISICA)) {
+            criador = new PessoaFisica();
+        } else if(tipoPessoa.equals(TipoPessoa.JURIDICA)) {
+            criador = new PessoaJuridica();
+        } else {
+            System.out.println("Tipo de pessoa inválido.");
+            return null;
+        }
+
+        return criador.criarPessoa(dados);
+    }
 }

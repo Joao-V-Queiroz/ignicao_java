@@ -4,6 +4,7 @@ import com.joaovsq.banco.interfaces.Validavel;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Objects;
 
 public class PessoaJuridica extends Pessoa implements Validavel {
     private String cnpj;
@@ -47,7 +48,7 @@ public class PessoaJuridica extends Pessoa implements Validavel {
     @Override
     public void exibirDados() {
         System.out.println("\n----------------------------------");
-        System.out.println("\nDados do Titular");
+        System.out.println("Dados do Titular");
         System.out.println("Nome: " + this.getNome());
         System.out.println("Email: " + this.getEmail());
         System.out.println("Telefone: " + this.getTelefone());
@@ -82,5 +83,16 @@ public class PessoaJuridica extends Pessoa implements Validavel {
 
     public void setRazaoSocial(String razaoSocial) {
         this.razaoSocial = razaoSocial;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (!(o instanceof PessoaJuridica that)) return false;
+        return Objects.equals(cnpj, that.cnpj) && Objects.equals(razaoSocial, that.razaoSocial);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(cnpj, razaoSocial);
     }
 }
