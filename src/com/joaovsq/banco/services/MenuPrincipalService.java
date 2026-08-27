@@ -1,7 +1,6 @@
 package com.joaovsq.banco.services;
 
 import com.joaovsq.banco.enums.TipoPessoa;
-import com.joaovsq.banco.interfaces.documentos.DocumentoPagavel;
 import com.joaovsq.banco.models.boleto.Boleto;
 import com.joaovsq.banco.models.conta.ContaEspecial;
 import com.joaovsq.banco.models.conta.ContaInvestimento;
