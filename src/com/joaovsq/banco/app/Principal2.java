@@ -2,7 +2,7 @@ package com.joaovsq.banco.app;
 
 import java.math.BigDecimal;
 
-public class TesteCalculo {
+public class Principal2 {
     static void main() {
         //Tipo double não é totalmente precisa para cálculos financeiros, por que ele use o sistema binário para representar números decimais, o que pode levar a erros de arredondamento.
         // Para cálculos financeiros, é recomendado usar BigDecimal, que oferece precisão arbitrária e evita problemas de arredondamento.

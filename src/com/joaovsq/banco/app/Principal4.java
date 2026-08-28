@@ -11,7 +11,7 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
-public class BancoMain {
+public class Principal4 {
     static void main() {
 
         ContaService contaService = new ContaService();

@@ -3,12 +3,13 @@ package com.joaovsq.banco.app;
 import com.joaovsq.banco.enums.TipoPessoa;
 import com.joaovsq.banco.models.pessoa.Pessoa;
 import com.joaovsq.banco.models.pessoa.PessoaFisica;
+import com.joaovsq.banco.models.pessoa.PessoaJuridica;
 import com.joaovsq.banco.services.pessoa.PessoaService;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class CollectionsMain {
+public class Principal3 {
     static void main() {
 
         PessoaService pessoaService = new PessoaService();
@@ -57,8 +58,8 @@ public class CollectionsMain {
         }
 
         List<PessoaFisica> pessoasFisicas = pessoas.stream()
-                .filter(pessoa -> pessoa instanceof PessoaFisica)
-                .map(pessoa -> (PessoaFisica) pessoa)
+                .filter(PessoaFisica.class::isInstance)
+                .map(PessoaFisica.class::cast)
                 .toList();
 
         System.out.println("\nExibindo dados de pessoas físicas cadastradas:\n");
@@ -66,5 +67,6 @@ public class CollectionsMain {
         for (PessoaFisica pf : pessoasFisicas) {
             pf.exibirDados();
         }
+
     }
 }
