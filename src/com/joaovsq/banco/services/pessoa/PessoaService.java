@@ -1,83 +1,72 @@
 package com.joaovsq.banco.services.pessoa;
 
+import com.joaovsq.banco.enums.TipoPessoa;
 import com.joaovsq.banco.models.pessoa.Pessoa;
 import com.joaovsq.banco.models.pessoa.PessoaFisica;
 import com.joaovsq.banco.models.pessoa.PessoaJuridica;
+
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Scanner;
 
 public class PessoaService {
-
-    public Pessoa criarPessoa(String tipoPessoa) {
+    public Pessoa criarPessoa(TipoPessoa tipoPessoa) {
         Scanner scanner = new Scanner(System.in);
-        PessoaFisica pf = new PessoaFisica();
-        PessoaJuridica pj = new PessoaJuridica();
+        List<String> dados = new ArrayList<>();
 
-        if(tipoPessoa.equals("F")) {
-            System.out.println("Digite o nome da pessoa física: ");
-            String nomePessoaFisica = scanner.nextLine();
-            pf.setNome(nomePessoaFisica);
+        Pessoa criador;
 
-            System.out.println("Digite o CPF da pessoa física: ");
-            String cpf = scanner.nextLine();
-            pf.setCpf(cpf);
+        if(tipoPessoa.equals(TipoPessoa.FISICA)) {
+            System.out.println("Digite o nome: ");
+            dados.add(scanner.nextLine());
 
-            System.out.println("Digite o email da pessoa física: ");
-            String email = scanner.nextLine();
-            pf.setEmail(email);
+            System.out.println("Digite o email: ");
+            dados.add(scanner.nextLine());
 
-            System.out.println("Digite o telefone da pessoa física: ");
-            String telefone = scanner.nextLine();
-            pf.setTelefone(telefone);
+            System.out.println("Digite o telefone: ");
+            dados.add(scanner.nextLine());
 
-            return pf;
-        } else if(tipoPessoa.equals("J")) {
-            System.out.println("Digite o nome da pessoa jurídica: ");
-            String nomePessoaJuridica = scanner.nextLine();
-            pj.setNome(nomePessoaJuridica);
+            System.out.println("Digite o CPF: ");
+            dados.add(scanner.nextLine());
 
-            System.out.println("Digite o CNPJ da pessoa jurídica: ");
-            String cnpj = scanner.nextLine();
-            pj.setCnpj(cnpj);
+            criador = new PessoaFisica();
+        } else if(tipoPessoa.equals(TipoPessoa.JURIDICA)) {
+            System.out.println("Digite o nome: ");
+            dados.add(scanner.nextLine());
 
-            System.out.println("Digite o email da pessoa jurídica: ");
-            String email = scanner.nextLine();
-            pj.setEmail(email);
+            System.out.println("Digite o email: ");
+            dados.add(scanner.nextLine());
 
-            System.out.println("Digite o telefone da pessoa jurídica: ");
-            String telefone = scanner.nextLine();
-            pj.setTelefone(telefone);
+            System.out.println("Digite o telefone: ");
+            dados.add(scanner.nextLine());
 
-            return pj;
+            System.out.println("Digite o CNPJ: ");
+            dados.add(scanner.nextLine());
+
+            System.out.println("Digite a razão social: ");
+            dados.add(scanner.nextLine());
+
+            criador = new PessoaJuridica();
         } else {
             System.out.println("Tipo de pessoa inválido.");
             return null;
         }
+
+        return criador.criarPessoa(dados);
     }
 
-    //pode ser pessoa física ou jurídica, devo exibir os dados de ambos
-    public void exibirDadosTitular(Pessoa pessoa) {
-        if (pessoa instanceof PessoaFisica) {
-            PessoaFisica pf = (PessoaFisica) pessoa;
-            System.out.println("\n----------------------------------");
-            System.out.println("\nDados do Titular");
-            System.out.println("Nome: " + pf.getNome());
-            System.out.println("CPF: " + pf.getCpf());
-            System.out.println("Email: " + pf.getEmail());
-            System.out.println("Telefone: " + pf.getTelefone());
-            System.out.println("----------------------------------\n");
-        } else if(pessoa instanceof PessoaJuridica) {
-            PessoaJuridica pj = (PessoaJuridica) pessoa;
-            System.out.println("\n----------------------------------");
-            System.out.println("\nDados do Titular");
-            System.out.println("Nome: " + pj.getNome());
-            System.out.println("CNPJ: " + pj.getCnpj());
-            System.out.println("Email: " + pj.getEmail());
-            System.out.println("Telefone: " + pj.getTelefone());
-            System.out.println("----------------------------------\n");
+    public Pessoa createPessoa(List<String> dados, TipoPessoa tipoPessoa) {
+        Pessoa criador;
+
+        if(tipoPessoa.equals(TipoPessoa.FISICA)) {
+            criador = new PessoaFisica();
+        } else if(tipoPessoa.equals(TipoPessoa.JURIDICA)) {
+            criador = new PessoaJuridica();
         } else {
-            System.out.println("\n----------------------------------");
-            System.out.println("\nTipo de pessoa desconhecido.");
-            System.out.println("----------------------------------\n");
+            System.out.println("Tipo de pessoa inválido.");
+            return null;
         }
+
+        return criador.criarPessoa(dados);
     }
 }
